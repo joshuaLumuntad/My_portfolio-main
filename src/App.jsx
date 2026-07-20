@@ -78,6 +78,28 @@ function useInView(threshold = 0.15) {
     return () => obs.disconnect()
   }, [])
   return [ref, visible]
+}
+
+function SkillBar({ skill, delay }) {
+  const [ref, visible] = useInView()
+  return (
+    <div ref={ref} className="skill-item" style={{ animationDelay: `${delay}ms` }}>
+      <div className="skill-header">
+        <span className="skill-name">{skill.name}</span>
+      </div>
+      <div className="skill-track">
+        <div
+          className="skill-fill"
+          style={{
+            width: visible ? `${skill.level}%` : '0%',
+            background: skill.color,
+            transitionDelay: `${delay}ms`,
+          }}
+        />
+      </div>
+    </div>
+  )
+}
 
 function ProjectCard({ project, index, onCardClick }) {
   const [ref, visible] = useInView()
